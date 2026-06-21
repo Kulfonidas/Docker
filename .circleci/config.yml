@@ -2,14 +2,14 @@ version: 2.1
 
 jobs: 
   build-and-test:  
-    machine: 
+    machine: docker_layer_caching: true
       image: ubuntu-2004:current 
         
     steps: 
       - checkout 
       - run: echo
       - run: echo
-      - run: make docker_build
+      - run: make docker_push
 
 workflows: 
   basic:  
